@@ -29,4 +29,10 @@ jobRoute
 .post( (req, res, next) => {})
 .get( (req, res, next) => {});
 
+jobRoute
+.route("/:id")
+.get( (req, res, next) => {})
+.patch( (req, res, next) => {})
+.delete( (req, res, next) => {});
+
 

@@ -6,11 +6,13 @@ import { productRoute } from "./src/route/productRoute.js";
 import { userRoute } from "./src/route/userRoute.js";
 import { json } from "express";
 import { jobRoute } from "./src/route/jobRoute.js";
+import { connecttodb } from "./src/connecttodb.js";
 
 const app = express();
 
 // listen port
 app.listen(8000,() => {
+    connecttodb()
     console.log("Listening at 8000 ):");
 }
 );

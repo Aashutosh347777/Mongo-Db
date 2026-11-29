@@ -39,7 +39,8 @@ productRoute
 .get( (req, res, next) => {});
 
 productRoute
-.route("/id")
+.route("/:id")
 .get( (req, res, next) => {})
 .patch( (req, res, next) => {})
 .delete( (req, res, next) => {});
+

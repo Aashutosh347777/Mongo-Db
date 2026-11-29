@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { User } from "../Schema.model.js";
+import { User } from "../schema/model.js";
+
 
 export const userRoute = Router();
 
@@ -22,6 +23,15 @@ userRoute
 // })
 
 .post( (req, res, next) => {
-    let result = User.Create(req.body);
+    let result = User.create(req.body);
 })
 .get( (req, res, next) => {});
+
+
+
+userRoute
+.route("/:id")
+.get( (req, res, next) => {})
+.patch( (req, res, next) => {})
+.delete( (req, res, next) => {});
+
