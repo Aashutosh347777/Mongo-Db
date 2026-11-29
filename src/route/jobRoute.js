@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { Job } from "../schema/model.js"
 
 export const jobRoute = Router();
 
@@ -26,8 +27,38 @@ jobRoute
 //     res.json("Deleted Sucessfully!");
 // })
 
-.post( (req, res, next) => {})
-.get( (req, res, next) => {});
+.post( async(req, res, next) => {
+    try{
+        let result = await Job.create(req.body);
+        res.status(200).json({
+            success: true,
+            message: "Proudct created successfully",
+            result: result,
+        });
+    }
+    catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        })
+    }
+})
+.get( async(req, res, next) => {
+    try {
+        let result = await Job.find({});
+        res.status(200).json({
+        sucess: true,
+        message: "Job read sucessfully",
+        result: result,
+    }) 
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        })
+    }
+
+});
 
 jobRoute
 .route("/:id")

@@ -22,16 +22,58 @@ userRoute
 //     res.json("User route ->  This is first route delete method!");
 // })
 
-.post( (req, res, next) => {
-    let result = User.create(req.body);
+.post( async(req, res, next) => {
+
+    try {
+        let result = await User.create(req.body);
+        res.status(200).json({
+        sucess: true,
+        message: "User created Successfully",
+        result: result,
+    });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        })
+    }
 })
-.get( (req, res, next) => {});
+.get( async(req, res, next) => {
+    try {
+        let result = await User.find({});
+        res.status(200).json({
+        sucess: true,
+        message: "User read sucessfully",
+        result: result,
+    }) 
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        })
+    }
+
+});
 
 
 
 userRoute
 .route("/:id")
-.get( (req, res, next) => {})
+.get( async(req, res, next) => {
+    try {
+        let result = await User.findById(req.params.id);
+        res.json.status(200)({
+        sucess: true,
+        message: "User read sucessfully",
+        result: result,
+    }) 
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        })
+    }
+})
 .patch( (req, res, next) => {})
 .delete( (req, res, next) => {});
 
