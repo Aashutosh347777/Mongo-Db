@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { User } from "../Schema.model.js";
+import { User } from "../schema/model.js";
 
 export const userRoute = Router();
 
