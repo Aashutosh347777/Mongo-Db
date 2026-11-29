@@ -4,26 +4,29 @@ export const jobRoute = Router();
 
 jobRoute
 .route("/")
-.post(() => {
-    res.json("Created Sucessfully");
-})
+// .post(() => {
+//     res.json("Created Sucessfully");
+// })
 
-.get( () => {
-    res.json("Read Sucessfully");
-})
+// .get( () => {
+//     res.json("Read Sucessfully");
+// })
 
-jobRoute
-route("/:id")
-.get( () => {
-    res.json("Read Sucessfully");
-})
+// jobRoute
+// // route("/:id")
+// // .get( () => {
+// //     res.json("Read Sucessfully");
+// // })
 
-.patch( () => {
-    res.json("Updted Sucessfully");
-})
+// .patch( () => {
+//     res.json("Updted Sucessfully");
+// })
 
-.delete( () => {
-    res.json("Deleted Sucessfully!");
-})
+// .delete( () => {
+//     res.json("Deleted Sucessfully!");
+// })
+
+.post( (req, res, next) => {})
+.get( (req, res, next) => {});
 
 
