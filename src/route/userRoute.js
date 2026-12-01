@@ -71,9 +71,26 @@ userRoute
         res.status(400).json({
             success: false,
             message: error.message,
-        })
+        });
     }
 })
-.patch( (req, res, next) => {})
+.patch(async(req, res, next) => {
+    try{
+        let result = await User.findByIdAndUpdate(req.params.id, req.body,{
+            new: true,
+        });
+        res.status(200).json({
+            success: true,
+            message: "User Updated successfully.",
+            result: result,
+        });
+    }
+    catch (error){
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+})
 .delete( (req, res, next) => {});
 
