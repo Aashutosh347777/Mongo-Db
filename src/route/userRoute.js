@@ -92,5 +92,19 @@ userRoute
         });
     }
 })
-.delete( (req, res, next) => {});
+.delete( async(req, res, next) => {
+    try{
+        let result = await User.findByandDelete(req.params.id);
+        res.status(200).json({
+            success: true,
+            message: "User Deleted Successfully",
+            result: result,
+        });
+    }catch (error){
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
 

@@ -7,6 +7,7 @@ import { userRoute } from "./src/route/userRoute.js";
 import { json } from "express";
 import { jobRoute } from "./src/route/jobRoute.js";
 import { connecttodb } from "./src/connecttodb.js";
+import { courseRoute } from "./src/route/courseRoute.js";
 
 const app = express();
 
@@ -22,4 +23,5 @@ app.use(json()) // make backend capable of taking json data
 app.use(firstRoute);
 app.use("/product",productRoute);
 app.use("/user",userRoute);
-app.use("/job",jobRoute)
+app.use("/job",jobRoute);
+app.use("/course",courseRoute);
