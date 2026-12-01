@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { course } from "../schema/model.js";
+import { Course } from "../schema/model.js";
 
 
 export const courseRoute = Router();
@@ -10,7 +10,7 @@ courseRoute
 .post( async(req, res, next) => {
 
     try {
-        let result = await course.create(req.body);
+        let result = await Course.create(req.body);
         res.status(200).json({
         sucess: true,
         message: "course created Successfully",
@@ -46,7 +46,7 @@ courseRoute
 .route("/:id")
 .get( async(req, res, next) => {
     try {
-        let result = await course.findById(req.params.id);
+        let result = await Course.findById(req.params.id);
         res.json.status(200)({
         sucess: true,
         message: "course read sucessfully",
@@ -61,7 +61,7 @@ courseRoute
 })
 .patch(async(req, res, next) => {
     try{
-        let result = await course.findByIdAndUpdate(req.params.id, req.body,{
+        let result = await Course.findByIdAndUpdate(req.params.id, req.body,{
             new: true,
         });
         res.status(200).json({
@@ -79,7 +79,7 @@ courseRoute
 })
 .delete( async(req, res, next) => {
     try{
-        let result = await course.findByandDelete(req.params.id);
+        let result = await Course.findByandDelete(req.params.id);
         res.status(200).json({
             success: true,
             message: "course Deleted Successfully",
